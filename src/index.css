@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    image-rendering: pixelated;
+  }
+  body {
+    font-family: '"Press Start 2P"', monospace;
+    background-color: #000000;
+    -webkit-font-smoothing: none;
+  }
+}
+
+@layer utilities {
+  .pixel-border {
+    border: 2px solid #3a3a44;
+  }
+  .glass-panel {
+    background-color: rgba(28, 28, 34, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .glass-panel-orange {
+    background-color: rgba(28, 28, 34, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(247, 147, 26, 0.2);
+  }
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15) 0px,
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+  .text-glow-orange {
+    text-shadow: 0 0 8px rgba(247, 147, 26, 0.6);
+  }
+  .text-glow-blue {
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+  }
+  .text-glow-red {
+    text-shadow: 0 0 6px rgba(255, 49, 49, 0.5);
+  }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.3; }
+}
+.animate-blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { text-shadow: 0 0 8px rgba(247, 147, 26, 0.6); }
+  50% { text-shadow: 0 0 16px rgba(247, 147, 26, 1); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 1.2s ease-in-out infinite;
+}
